@@ -135,9 +135,8 @@ cat > "$TEMP_SCRIPT" << 'EXPORT_SCRIPT'
 
 import { chromium } from 'playwright';
 import { createServer } from 'http';
-import { readFileSync, existsSync, mkdirSync, unlinkSync, writeFileSync } from 'fs';
-import { join, extname, resolve } from 'path';
-import { execSync } from 'child_process';
+import { readFileSync, mkdirSync, unlinkSync } from 'fs';
+import { join, extname } from 'path';
 
 const SERVE_DIR = process.argv[2];
 const HTML_FILE = process.argv[3];
