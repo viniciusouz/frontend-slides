@@ -54,6 +54,7 @@
   const DESIGN_H_DEFAULT = 1080;
   const OVERLAY_HIDE_MS = 1800;
   const VALIDATE_ATTR = 'no_overflowing_text,no_overlapping_text,slide_sized_text';
+  const LEADING_NUM_REGEX = /^\s*\d+\s*/;
 
   const pad2 = (n) => String(n).padStart(2, '0');
 
@@ -428,7 +429,7 @@
           const existing = slide.getAttribute('data-screen-label');
           if (existing) {
             // Strip any leading number the author may have included.
-            label = existing.replace(/^\s*\d+\s*/, '').trim() || existing;
+            label = existing.replace(LEADING_NUM_REGEX, '').trim() || existing;
           }
         }
         if (!label) {
