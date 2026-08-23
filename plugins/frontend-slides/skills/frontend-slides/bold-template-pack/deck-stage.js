@@ -54,6 +54,7 @@
   const DESIGN_H_DEFAULT = 1080;
   const OVERLAY_HIDE_MS = 1800;
   const VALIDATE_ATTR = 'no_overflowing_text,no_overlapping_text,slide_sized_text';
+  const INPUT_TAGS_RE = /^(INPUT|TEXTAREA|SELECT)$/;
 
   const pad2 = (n) => String(n).padStart(2, '0');
 
@@ -559,7 +560,7 @@
     _onKey(e) {
       // Ignore when the user is typing.
       const t = e.target;
-      if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+      if (t && (t.isContentEditable || INPUT_TAGS_RE.test(t.tagName))) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
 
       const key = e.key;
