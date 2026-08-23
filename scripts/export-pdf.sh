@@ -170,6 +170,13 @@ const server = createServer((req, res) => {
   // Decode URL-encoded characters (e.g., %20 → space) so filenames with spaces resolve correctly
   const decodedUrl = decodeURIComponent(req.url);
   let filePath = join(SERVE_DIR, decodedUrl === '/' ? HTML_FILE : decodedUrl);
+
+  if (!resolve(filePath).startsWith(resolve(SERVE_DIR))) {
+    res.writeHead(403);
+    res.end('Forbidden');
+    return;
+  }
+
   try {
     const content = readFileSync(filePath);
     const ext = extname(filePath).toLowerCase();
