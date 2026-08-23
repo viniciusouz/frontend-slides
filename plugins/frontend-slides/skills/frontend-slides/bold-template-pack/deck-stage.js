@@ -457,7 +457,6 @@
         const parsed = JSON.parse(tag.textContent || '[]');
         if (Array.isArray(parsed)) this._notes = parsed;
       } catch (e) {
-        console.warn('[deck-stage] Failed to parse #speaker-notes JSON:', e);
         this._notes = [];
       }
     }
