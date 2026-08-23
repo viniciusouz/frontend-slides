@@ -362,17 +362,72 @@
       overlay.setAttribute('role', 'toolbar');
       overlay.setAttribute('aria-label', 'Deck controls');
       overlay.setAttribute('data-noncommentable', '');
-      overlay.innerHTML = `
-        <button class="btn prev" type="button" aria-label="Previous slide" title="Previous (←)">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>
-        </button>
-        <span class="count" aria-live="polite"><span class="current">1</span><span class="sep">/</span><span class="total">1</span></span>
-        <button class="btn next" type="button" aria-label="Next slide" title="Next (→)">
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg>
-        </button>
-        <span class="divider"></span>
-        <button class="btn reset" type="button" aria-label="Reset to first slide" title="Reset (R)">Reset<span class="kbd">R</span></button>
-      `;
+
+      const btnPrev = document.createElement('button');
+      btnPrev.className = 'btn prev';
+      btnPrev.type = 'button';
+      btnPrev.setAttribute('aria-label', 'Previous slide');
+      btnPrev.title = 'Previous (←)';
+      const svgPrev = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svgPrev.setAttribute('viewBox', '0 0 16 16');
+      svgPrev.setAttribute('fill', 'none');
+      svgPrev.setAttribute('stroke', 'currentColor');
+      svgPrev.setAttribute('stroke-width', '1.8');
+      svgPrev.setAttribute('stroke-linecap', 'round');
+      svgPrev.setAttribute('stroke-linejoin', 'round');
+      svgPrev.setAttribute('aria-hidden', 'true');
+      const pathPrev = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      pathPrev.setAttribute('d', 'M10 3L5 8l5 5');
+      svgPrev.appendChild(pathPrev);
+      btnPrev.appendChild(svgPrev);
+
+      const spanCount = document.createElement('span');
+      spanCount.className = 'count';
+      spanCount.setAttribute('aria-live', 'polite');
+      const spanCurrent = document.createElement('span');
+      spanCurrent.className = 'current';
+      spanCurrent.textContent = '1';
+      const spanSep = document.createElement('span');
+      spanSep.className = 'sep';
+      spanSep.textContent = '/';
+      const spanTotal = document.createElement('span');
+      spanTotal.className = 'total';
+      spanTotal.textContent = '1';
+      spanCount.append(spanCurrent, spanSep, spanTotal);
+
+      const btnNext = document.createElement('button');
+      btnNext.className = 'btn next';
+      btnNext.type = 'button';
+      btnNext.setAttribute('aria-label', 'Next slide');
+      btnNext.title = 'Next (→)';
+      const svgNext = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svgNext.setAttribute('viewBox', '0 0 16 16');
+      svgNext.setAttribute('fill', 'none');
+      svgNext.setAttribute('stroke', 'currentColor');
+      svgNext.setAttribute('stroke-width', '1.8');
+      svgNext.setAttribute('stroke-linecap', 'round');
+      svgNext.setAttribute('stroke-linejoin', 'round');
+      svgNext.setAttribute('aria-hidden', 'true');
+      const pathNext = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      pathNext.setAttribute('d', 'M6 3l5 5-5 5');
+      svgNext.appendChild(pathNext);
+      btnNext.appendChild(svgNext);
+
+      const spanDivider = document.createElement('span');
+      spanDivider.className = 'divider';
+
+      const btnReset = document.createElement('button');
+      btnReset.className = 'btn reset';
+      btnReset.type = 'button';
+      btnReset.setAttribute('aria-label', 'Reset to first slide');
+      btnReset.title = 'Reset (R)';
+      btnReset.textContent = 'Reset';
+      const spanKbd = document.createElement('span');
+      spanKbd.className = 'kbd';
+      spanKbd.textContent = 'R';
+      btnReset.appendChild(spanKbd);
+
+      overlay.append(btnPrev, spanCount, btnNext, spanDivider, btnReset);
 
       overlay.querySelector('.prev').addEventListener('click', () => this._go(this._index - 1, 'click'));
       overlay.querySelector('.next').addEventListener('click', () => this._go(this._index + 1, 'click'));
