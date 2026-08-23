@@ -419,6 +419,7 @@
         return tag !== 'TEMPLATE' && tag !== 'SCRIPT' && tag !== 'STYLE';
       });
 
+      const LEADING_NUMBER_RE = /^\s*\d+\s*/;
       this._slides.forEach((slide, i) => {
         const n = i + 1;
         // Determine a label for comment flow: prefer explicit data-label,
@@ -428,7 +429,7 @@
           const existing = slide.getAttribute('data-screen-label');
           if (existing) {
             // Strip any leading number the author may have included.
-            label = existing.replace(/^\s*\d+\s*/, '').trim() || existing;
+            label = existing.replace(LEADING_NUMBER_RE, '').trim() || existing;
           }
         }
         if (!label) {
