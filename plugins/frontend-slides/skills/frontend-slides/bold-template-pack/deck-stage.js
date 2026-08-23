@@ -481,10 +481,21 @@
       // (reload banner path in viewer-handle.ts) lands on the current slide,
       // not the stale deep-link hash from initial load.
       try { history.replaceState(null, '', '#' + (curr + 1)); } catch (e) {}
-      this._slides.forEach((s, i) => {
-        if (i === curr) s.setAttribute('data-deck-active', '');
-        else s.removeAttribute('data-deck-active');
-      });
+
+      if (reason === 'init') {
+        this._slides.forEach((s, i) => {
+          if (i === curr) s.setAttribute('data-deck-active', '');
+          else s.removeAttribute('data-deck-active');
+        });
+      } else {
+        if (prev >= 0 && prev < this._slides.length) {
+          this._slides[prev].removeAttribute('data-deck-active');
+        }
+        if (curr >= 0 && curr < this._slides.length) {
+          this._slides[curr].setAttribute('data-deck-active', '');
+        }
+      }
+
       if (this._countEl) this._countEl.textContent = String(curr + 1);
 
       if (broadcast) {
